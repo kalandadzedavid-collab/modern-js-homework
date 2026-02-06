@@ -181,7 +181,8 @@ const { genres } = book;
 const newGenres = [...genres, "classic"];
 newGenres;
 
-// 6???
+let newPages = { ...book, pages: 999 };
+newPages;
 
 let genres1 = ["adventure", "scifi"];
 let genres2 = ["drama"];
@@ -197,3 +198,114 @@ const bookTitles = allBooks.map(({ title }) => {
 });
 
 bookTitles;
+
+let titlePagesArray = [title, pages];
+titlePagesArray;
+
+let titlesUppercase = allBooks.map(({ title }) => {
+  return title.toUpperCase();
+});
+
+titlesUppercase;
+
+let booksUnder500 = allBooks.filter(({ pages }) => {
+  return pages < 500;
+});
+
+booksUnder500;
+
+let hasMovie = allBooks.filter(({ hasMovieAdaptation }) => {
+  return hasMovieAdaptation == true;
+});
+
+hasMovie;
+
+let fantasyBooks = allBooks.filter(({ genres }) => {
+  return genres.includes("fantasy");
+});
+
+fantasyBooks;
+
+let oldBooks = allBooks.filter(({ publicationDate }) => {
+  let year = publicationDate.split("-");
+  return year[0] < 1970;
+});
+
+oldBooks;
+
+let movieTitlesOnly = allBooks
+  .filter(({ hasMovieAdaptation }) => {
+    return hasMovieAdaptation == true;
+  })
+  .map(({ title }) => {
+    return title;
+  });
+
+movieTitlesOnly;
+
+let authorOfFantasy = allBooks
+  .filter(({ genres }) => {
+    return genres.includes("fantasy");
+  })
+  .map(({ author }) => {
+    return author;
+  });
+
+authorOfFantasy;
+
+let ratingHigher = allBooks
+  .filter(({ reviews }) => {
+    return reviews.goodreads.rating > 4.4;
+  })
+  .map(({ title }) => {
+    return title;
+  });
+
+ratingHigher;
+
+let noTranslation = allBooks
+  .filter(({ translations }) => {
+    return Object.keys(translations).length === 0;
+  })
+  .map(({ title }) => {
+    return title;
+  });
+
+noTranslation;
+
+let sortAscension = allBooks
+  .map(({ pages }) => {
+    return pages;
+  })
+  .sort((a, b) => {
+    return a - b;
+  });
+
+sortAscension;
+
+let sortDescension = allBooks
+  .map(({ pages }) => {
+    return pages;
+  })
+  .sort((a, b) => {
+    return b - a;
+  });
+
+sortDescension;
+
+
+let sortByDate = allBooks.map(({publicationDate}) => {
+  return publicationDate.split("-")[0]
+}).sort((a, b) => {
+    return a - b;
+  });
+
+sortByDate
+
+let sortByRating = allBooks.map(({reviews}) => {
+  return reviews.goodreads.rating
+}).sort((a, b) => {
+    return b - a;
+  });
+
+sortByRating
